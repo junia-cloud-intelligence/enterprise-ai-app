@@ -37,3 +37,13 @@ def embed(text):
 
 def cosine(a,b):
     return sum(x*y for x,y in zip(a,b))/((math.sqrt(sum(x*x for x in a))*math.sqrt(sum(y*y for y in b))) or 1)
+
+
+def chat_json(system, user, max_tokens=850):
+    model = setting('AZURE_OPENAI_CHAT_DEPLOYMENT') if provider()=='azure' else setting('OPENAI_MODEL','gpt-4o-mini')
+    response = client().chat.completions.create(
+        model=model, messages=[{'role':'system','content':system},{'role':'user','content':user}],
+        response_format={'type':'json_object'}, max_tokens=max_tokens)
+    result=json.loads(response.choices[0].message.content or '{}')
+    if not isinstance(result,dict): raise ValueError('Expected JSON object')
+    return result

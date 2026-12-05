@@ -11,7 +11,7 @@ def connect(write=False):
         import pyodbc
         token = credential().get_token('https://database.windows.net/.default').token.encode('utf-16-le')
         packed = struct.pack('<I', len(token)) + token
-        conn = pyodbc.connect(f"DRIVER={{ODBC Driver 18 for SQL Server}};SERVER=tcp:{setting('SQL_SERVER')},1433;DATABASE={setting('SQL_DATABASE')};Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;", attrs_before={1256:packed})
+        conn = pyodbc.connect(f"DRIVER={{ODBC Driver 18 for SQL Server}};SERVER=tcp:{setting('SQL_SERVER')},1433;DATABASE={setting('SQL_DATABASE')};Encrypt=yes;TrustServerCertificate=no;LongAsMax=Yes;Connection Timeout=30;", attrs_before={1256:packed})
         conn.timeout = 20
     else:
         if write:

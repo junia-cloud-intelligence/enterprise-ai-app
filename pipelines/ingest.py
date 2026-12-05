@@ -65,7 +65,7 @@ def run():
                     for i in range(0,len(words),180):
                         chunk=' '.join(words[i:i+200]); cid=hashlib.sha256(f'{name}:{page}:{i}'.encode()).hexdigest()
                         vector=json.dumps(embed(chunk))
-                        expr='CAST(? AS VECTOR(1536))' if azure_mode() else '?'
+                        expr='CAST(CAST(? AS NVARCHAR(MAX)) AS VECTOR(1536))' if azure_mode() else '?'
                         c.execute(f'INSERT INTO document_chunks (chunk_id,source,page,content,embedding) VALUES (?,?,?,?,{expr})',(cid,name,page,chunk,vector))
             now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec='seconds')
             c.execute('DELETE FROM ingestion_log WHERE source=?',(name,))
