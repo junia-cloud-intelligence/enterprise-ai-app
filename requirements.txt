@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+langgraph
+openai
+azure-storage-blob
+azure-identity
+azure-keyvault-secrets
+pyodbc
+pandas
+pymupdf
+python-dotenv
+azure-monitor-opentelemetry
+sqlglot

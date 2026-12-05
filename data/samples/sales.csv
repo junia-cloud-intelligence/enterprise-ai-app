@@ -1,0 +1,121 @@
+order_id,order_date,product,category,quantity,unit_price,region
+1,2025-01-01,Cycling Jersey,Clothing,4,65,Belgium
+2,2025-02-02,Helmet,Accessories,3,55,France
+3,2025-03-03,Repair Kit,Accessories,6,30,Germany
+4,2025-04-04,Repair Kit,Accessories,3,30,France
+5,2025-05-05,Trail Bike,Bikes,2,850,Belgium
+6,2025-06-06,Repair Kit,Accessories,4,30,Belgium
+7,2025-07-07,Cycling Jersey,Clothing,7,65,Belgium
+8,2025-08-08,Repair Kit,Accessories,7,30,Germany
+9,2025-09-09,Repair Kit,Accessories,4,30,France
+10,2025-10-10,Cycling Jersey,Clothing,1,65,France
+11,2025-11-11,Road Bike,Bikes,2,1200,Germany
+12,2025-12-12,Cycling Jersey,Clothing,5,65,Germany
+13,2025-01-13,Road Bike,Bikes,3,1200,Germany
+14,2025-02-14,Trail Bike,Bikes,6,850,Germany
+15,2025-03-15,Trail Bike,Bikes,3,850,Belgium
+16,2025-04-16,Trail Bike,Bikes,5,850,Belgium
+17,2025-05-17,Repair Kit,Accessories,5,30,France
+18,2025-06-18,Repair Kit,Accessories,7,30,Belgium
+19,2025-07-19,Cycling Jersey,Clothing,3,65,France
+20,2025-08-20,Water Bottle,Accessories,3,14,Germany
+21,2025-09-21,Trail Bike,Bikes,7,850,Germany
+22,2025-10-22,Helmet,Accessories,1,55,Belgium
+23,2025-11-23,Helmet,Accessories,5,55,France
+24,2025-12-24,Water Bottle,Accessories,2,14,France
+25,2025-01-25,Cycling Jersey,Clothing,2,65,France
+26,2025-02-26,Cycling Jersey,Clothing,3,65,France
+27,2025-03-27,Helmet,Accessories,1,55,Belgium
+28,2025-04-01,Road Bike,Bikes,6,1200,Germany
+29,2025-05-02,Cycling Jersey,Clothing,5,65,Germany
+30,2025-06-03,Road Bike,Bikes,3,1200,Germany
+31,2025-07-04,Helmet,Accessories,3,55,Belgium
+32,2025-08-05,Road Bike,Bikes,3,1200,France
+33,2025-09-06,Cycling Jersey,Clothing,5,65,Belgium
+34,2025-10-07,Helmet,Accessories,1,55,France
+35,2025-11-08,Helmet,Accessories,1,55,Belgium
+36,2025-12-09,Repair Kit,Accessories,3,30,Belgium
+37,2025-01-10,Repair Kit,Accessories,1,30,Germany
+38,2025-02-11,Road Bike,Bikes,3,1200,Belgium
+39,2025-03-12,Trail Bike,Bikes,6,850,Germany
+40,2025-04-13,Water Bottle,Accessories,1,14,Germany
+41,2025-05-14,Cycling Jersey,Clothing,5,65,Germany
+42,2025-06-15,Road Bike,Bikes,4,1200,Belgium
+43,2025-07-16,Repair Kit,Accessories,5,30,Belgium
+44,2025-08-17,Road Bike,Bikes,2,1200,Belgium
+45,2025-09-18,Road Bike,Bikes,6,1200,France
+46,2025-10-19,Road Bike,Bikes,1,1200,Germany
+47,2025-11-20,Helmet,Accessories,7,55,Belgium
+48,2025-12-21,Helmet,Accessories,1,55,France
+49,2025-01-22,Water Bottle,Accessories,1,14,Germany
+50,2025-02-23,Helmet,Accessories,7,55,Belgium
+51,2025-03-24,Repair Kit,Accessories,4,30,Belgium
+52,2025-04-25,Trail Bike,Bikes,5,850,France
+53,2025-05-26,Cycling Jersey,Clothing,6,65,France
+54,2025-06-27,Road Bike,Bikes,5,1200,Belgium
+55,2025-07-01,Cycling Jersey,Clothing,2,65,Belgium
+56,2025-08-02,Trail Bike,Bikes,6,850,Belgium
+57,2025-09-03,Cycling Jersey,Clothing,4,65,Belgium
+58,2025-10-04,Road Bike,Bikes,5,1200,Belgium
+59,2025-11-05,Cycling Jersey,Clothing,6,65,Belgium
+60,2025-12-06,Trail Bike,Bikes,4,850,France
+61,2025-01-07,Road Bike,Bikes,4,1200,Belgium
+62,2025-02-08,Road Bike,Bikes,3,1200,Germany
+63,2025-03-09,Trail Bike,Bikes,6,850,Germany
+64,2025-04-10,Cycling Jersey,Clothing,5,65,Belgium
+65,2025-05-11,Trail Bike,Bikes,7,850,Belgium
+66,2025-06-12,Cycling Jersey,Clothing,2,65,Germany
+67,2025-07-13,Road Bike,Bikes,5,1200,Belgium
+68,2025-08-14,Helmet,Accessories,2,55,France
+69,2025-09-15,Helmet,Accessories,4,55,Belgium
+70,2025-10-16,Water Bottle,Accessories,5,14,France
+71,2025-11-17,Cycling Jersey,Clothing,1,65,Germany
+72,2025-12-18,Trail Bike,Bikes,2,850,Germany
+73,2025-01-19,Repair Kit,Accessories,5,30,France
+74,2025-02-20,Water Bottle,Accessories,4,14,Belgium
+75,2025-03-21,Cycling Jersey,Clothing,2,65,Germany
+76,2025-04-22,Cycling Jersey,Clothing,4,65,Belgium
+77,2025-05-23,Trail Bike,Bikes,3,850,Belgium
+78,2025-06-24,Road Bike,Bikes,1,1200,Belgium
+79,2025-07-25,Helmet,Accessories,7,55,Belgium
+80,2025-08-26,Road Bike,Bikes,1,1200,Belgium
+81,2025-09-27,Trail Bike,Bikes,5,850,Germany
+82,2025-10-01,Repair Kit,Accessories,1,30,France
+83,2025-11-02,Trail Bike,Bikes,4,850,Germany
+84,2025-12-03,Helmet,Accessories,5,55,France
+85,2025-01-04,Trail Bike,Bikes,7,850,France
+86,2025-02-05,Water Bottle,Accessories,5,14,France
+87,2025-03-06,Repair Kit,Accessories,1,30,Belgium
+88,2025-04-07,Trail Bike,Bikes,4,850,France
+89,2025-05-08,Repair Kit,Accessories,5,30,France
+90,2025-06-09,Road Bike,Bikes,5,1200,Belgium
+91,2025-07-10,Helmet,Accessories,3,55,Belgium
+92,2025-08-11,Cycling Jersey,Clothing,5,65,Belgium
+93,2025-09-12,Water Bottle,Accessories,1,14,Germany
+94,2025-10-13,Helmet,Accessories,1,55,Germany
+95,2025-11-14,Trail Bike,Bikes,6,850,Germany
+96,2025-12-15,Helmet,Accessories,3,55,Belgium
+97,2025-01-16,Trail Bike,Bikes,3,850,France
+98,2025-02-17,Cycling Jersey,Clothing,7,65,France
+99,2025-03-18,Water Bottle,Accessories,7,14,Belgium
+100,2025-04-19,Water Bottle,Accessories,1,14,Belgium
+101,2025-05-20,Road Bike,Bikes,1,1200,Germany
+102,2025-06-21,Water Bottle,Accessories,3,14,Germany
+103,2025-07-22,Road Bike,Bikes,4,1200,Belgium
+104,2025-08-23,Road Bike,Bikes,2,1200,Germany
+105,2025-09-24,Cycling Jersey,Clothing,2,65,Belgium
+106,2025-10-25,Trail Bike,Bikes,4,850,Belgium
+107,2025-11-26,Cycling Jersey,Clothing,4,65,Germany
+108,2025-12-27,Cycling Jersey,Clothing,7,65,France
+109,2025-01-01,Repair Kit,Accessories,5,30,France
+110,2025-02-02,Road Bike,Bikes,5,1200,Germany
+111,2025-03-03,Helmet,Accessories,4,55,Belgium
+112,2025-04-04,Water Bottle,Accessories,1,14,Germany
+113,2025-05-05,Road Bike,Bikes,2,1200,Germany
+114,2025-06-06,Road Bike,Bikes,7,1200,France
+115,2025-07-07,Water Bottle,Accessories,5,14,Belgium
+116,2025-08-08,Cycling Jersey,Clothing,7,65,Belgium
+117,2025-09-09,Cycling Jersey,Clothing,7,65,France
+118,2025-10-10,Helmet,Accessories,2,55,Belgium
+119,2025-11-11,Helmet,Accessories,5,55,France
+120,2025-12-12,Helmet,Accessories,1,55,Germany
