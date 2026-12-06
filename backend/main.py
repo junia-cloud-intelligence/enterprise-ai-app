@@ -22,11 +22,18 @@ class Question(BaseModel):
     history:list[Turn]=Field(default_factory=list,max_length=6)
 
 
+def access_required():
+    # Azure deployments must fail closed even if the optional flag is unset or false.
+    return (azure_mode() or bool(setting('APP_ACCESS_TOKEN'))
+            or setting('REQUIRE_APP_ACCESS','false').lower() == 'true')
+
+
 def access(x_access_token:str=Header(default='')):
-    token=setting('APP_ACCESS_TOKEN')
-    required=setting('REQUIRE_APP_ACCESS','false').lower()=='true'
-    if required and not token: raise HTTPException(503,'Demo access is not configured')
-    if token and not secrets.compare_digest(token.encode(),x_access_token.encode()): raise HTTPException(401,'Demo access code required')
+    token = setting('APP_ACCESS_TOKEN')
+    if access_required() and not token:
+        raise HTTPException(503, 'Demo access is not configured')
+    if token and not secrets.compare_digest(token.encode(), x_access_token.encode()):
+        raise HTTPException(401, 'Demo access code required')
 
 _lock=Lock(); _requests=deque()
 def rate_limit():
@@ -44,7 +51,7 @@ def ready():
     try: db.query('SELECT 1 AS ready'); return {'status':'ready'}
     except Exception: raise HTTPException(503,'Database unavailable')
 @app.get('/api/config')
-def config(): return {'mode':'azure' if azure_mode() else 'local','model_provider':models.provider(),'access_required':bool(setting('APP_ACCESS_TOKEN')) or setting('REQUIRE_APP_ACCESS','false').lower()=='true'}
+def config(): return {'mode':'azure' if azure_mode() else 'local','model_provider':models.provider(),'access_required':access_required()}
 @app.get('/api/overview',dependencies=[Depends(access)])
 def overview():
     try: return dashboard.overview()
