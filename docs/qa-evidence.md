@@ -1,4 +1,4 @@
-﻿# Application Telemetry and QA Evidence
+# Application Telemetry and QA Evidence
 
 ## 1. Environment
 
@@ -73,7 +73,7 @@ Verified through automated tests:
 - `.env`: Not tracked by Git
 - Virtual environment: Excluded from Git
 
-## 6. Live validation pending
+## 6. Live validation pending at the original QA run
 
 The following checks require the infrastructure/application owner:
 
@@ -85,8 +85,38 @@ The following checks require the infrastructure/application owner:
 
 No live Azure deployment, production database operation, or real LLM API call was performed as part of this local QA.
 
-## 7. Conclusion
+## 7. Original QA conclusion
 
 Local automated QA completed successfully with 30 passing tests.
 
 The telemetry implementation, RAG regression coverage, SQL security checks and operational safeguards are ready for code review. Live Azure telemetry validation remains an owner-side deployment task.
+
+
+## 8. Subsequent integrated and cloud validation — 6 December 2026
+
+The original 30-test result above records the local telemetry QA run. After integration of the additional access-control and Key Vault tests, the combined application suite passed **52 tests with one PyMuPDF deprecation warning**. The documented final local run took 3.98 seconds. This is a separate result, not a replacement of the original QA record.
+
+| Verification | Observed result |
+|---|---|
+| Integrated local tests | 52 passed |
+| Application CI #10 and #11 | Successful; #11 on `main` at `5f3db45` |
+| Azure SQL dashboard | Live data displayed |
+| SQL, Document and Hybrid RAG | Live responses obtained |
+| Container Apps ETL Job | Execution succeeded on previously ingested inputs |
+| Protected API without access code | HTTP 401 |
+| Application Insights | Live requests recorded |
+| Azure Monitor | Three alert rules enabled; shared dashboard configured |
+
+See [application CI](https://github.com/junia-cloud-intelligence/enterprise-ai-app/actions) and the [infrastructure delivery report](https://github.com/junia-cloud-intelligence/enterprise-ai-infrastructure/blob/main/docs/delivery-report.md). A full clean-environment redeployment, alert notification delivery, and comprehensive production monitoring verification remain unverified. These screenshots document application behavior, not a comprehensive accuracy or security audit.
+
+### Live dashboard
+
+![Azure SQL dashboard](figures/command-center-dashboard.png)
+
+### SQL RAG
+
+![Ranked products and chart](figures/sql-rag-response.png)
+
+### Document RAG
+
+![Policy answer and retrieved document evidence](figures/document-rag-response.png)

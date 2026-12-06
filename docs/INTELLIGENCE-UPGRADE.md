@@ -1,6 +1,8 @@
 # Enterprise Intelligence Hub — dashboard & multi-agent upgrade
 
-## Install
+The following installation and validation notes describe the original upgrade stage. The upgrade is now integrated in the application repository; no separate archive is required for a fresh clone. Follow the [main README](../README.md) for current deployment instructions.
+
+## Original installation notes
 Extract the upgrade archive into the existing application repository (overwrite matching source files only). Do not replace `.env`, the prepared AdventureWorks CSV, the Terraform repository, or Azure database schema. Existing requirements already include the dependencies. Run `python -m pip install -r requirements.txt` if needed and `python -m pytest -q` before deploying.
 
 ## Run locally against Azure
@@ -17,8 +19,33 @@ Azure data is a 500-sales-line historical AdventureWorks sample, not the complet
 ## OpenAI and cost controls
 OpenAI is billed separately. A typical SQL request uses router, planner and synthesis calls, with one optional planner retry. Document-only uses router, an embedding request and synthesis. Hybrid combines these. Prompts are in `backend/agents/prompts.py`; JSON-mode outputs are bounded. Real document cosine-distance threshold defaults to 0.78, configurable via `DOC_MAX_DISTANCE`; tune using labeled policy queries. No LLM is used for charts or dashboard queries.
 
-## Before public deployment
+## Original deployment preparation
 Set `REQUIRE_APP_ACCESS=true` and provide a strong `APP_ACCESS_TOKEN` using a secure Container Apps secret, not source or Terraform state. This is a shared demonstration access code, not individual production authentication. It is held in browser memory only. API chat is capped at 12 requests/minute per application process (not distributed). Use HTTPS, one replica for the demo, read-only managed-identity SQL grants for the app, separate ETL writer identity, Key Vault for OpenAI credentials, API usage monitoring, and rotate the access code after assessment. Do not rely on prompt instructions or SQL parsing as the sole security boundary. Do not use database-touching `/ready` as a frequent health probe if conserving serverless SQL usage; `/health` is database-independent. No cloud resources are changed by this patch.
 
-## Validation
+## Original upgrade validation
 Python and JavaScript syntax checked. 10 tests passed in the build environment; 4 were skipped because LangGraph and SQLGlot are unavailable there. Browser smoke test used real local dashboard/document API fixtures and a mocked hybrid response, with external libraries disabled; table fallback, navigation, chat result rendering, reset and mobile layout passed. Full LangGraph and SQLGlot tests, live OpenAI/Azure SQL, semantic routing quality and Chart.js CDN rendering must be verified on the user's machine before release.
+
+
+## Final application and deployment evidence — 6 December 2026
+
+The integrated application passed 52 local automated tests. The Azure Container App serves FastAPI and the web interface; a separate Container Apps Job ingests source files. App Service was prepared but is not deployed because quota was unavailable. The deployed backend uses Key Vault secrets and managed identities. Live SQL RAG, Document RAG and Hybrid RAG were demonstrated; the cloud ETL execution succeeded and an unauthenticated protected request returned HTTP 401. See [QA evidence](qa-evidence.md) for the distinction between historical local QA and subsequent cloud checks.
+
+### Application architecture
+
+![Simple overview](figures/simple-architecture.png)
+
+![Logical retrieval and ingestion flow](figures/langgraph-detailed-architecture.png)
+
+The Blob container stores original source documents. The document retrieval path uses indexed chunks and vectors in Azure SQL. See [application architecture](application-architecture.md) for the FastAPI and LangGraph workflow.
+
+### Command Center
+
+![Live dashboard](figures/command-center-dashboard.png)
+
+### SQL RAG
+
+![Top five products by gross revenue](figures/sql-rag-response.png)
+
+### Document RAG
+
+![Return policy answer and retrieved evidence](figures/document-rag-response.png)
