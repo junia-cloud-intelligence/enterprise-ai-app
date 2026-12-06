@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from backend.config.settings import ROOT, setting, azure_mode
+from backend.config.access_secret import access_token
 from backend.services import db, models, dashboard
 from backend.agents.orchestrator import ask
 from backend.services.telemetry import configure_monitoring
@@ -24,12 +25,17 @@ class Question(BaseModel):
 
 def access_required():
     # Azure deployments must fail closed even if the optional flag is unset or false.
-    return (azure_mode() or bool(setting('APP_ACCESS_TOKEN'))
+    return (azure_mode() or bool(setting('APP_ACCESS_SECRET_NAME'))
+            or bool(setting('APP_ACCESS_TOKEN'))
             or setting('REQUIRE_APP_ACCESS','false').lower() == 'true')
 
 
 def access(x_access_token:str=Header(default='')):
-    token = setting('APP_ACCESS_TOKEN')
+    try:
+        token = access_token()
+    except Exception:
+        log.warning('Demo access secret unavailable')
+        raise HTTPException(503, 'Demo access is not configured')
     if access_required() and not token:
         raise HTTPException(503, 'Demo access is not configured')
     if token and not secrets.compare_digest(token.encode(), x_access_token.encode()):
