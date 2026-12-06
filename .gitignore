@@ -11,3 +11,4 @@ logs/
 .vscode/
 *.pem
 *.key
+.venv-carol/
