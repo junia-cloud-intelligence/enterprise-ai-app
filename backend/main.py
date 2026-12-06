@@ -9,10 +9,11 @@ from pydantic import BaseModel, Field
 from backend.config.settings import ROOT, setting, azure_mode
 from backend.services import db, models, dashboard
 from backend.agents.orchestrator import ask
-if setting('APPLICATIONINSIGHTS_CONNECTION_STRING'):
-    from azure.monitor.opentelemetry import configure_azure_monitor
-    configure_azure_monitor(connection_string=setting('APPLICATIONINSIGHTS_CONNECTION_STRING'))
-app=FastAPI(title='Enterprise Intelligence Hub')
+from backend.services.telemetry import configure_monitoring
+
+configure_monitoring()
+
+app = FastAPI(title='Enterprise Intelligence Hub')
 log=logging.getLogger(__name__)
 class Turn(BaseModel):
     role:Literal['user','assistant']; content:str=Field(max_length=1800)

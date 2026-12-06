@@ -2,6 +2,7 @@ import csv, io, json, hashlib, logging, datetime
 from pathlib import Path
 from backend.config.settings import ROOT, setting, azure_mode, credential
 from backend.services.db import connect
+from backend.services.telemetry import configure_monitoring, stage
 from backend.services.models import embed, provider
 logging.basicConfig(level=logging.INFO)
 log=logging.getLogger(__name__)
@@ -42,7 +43,7 @@ def sales_rows(raw):
         seen.add(oid)
         yield (oid,date.isoformat(),r['product'],r['category'],qty,float(price),r['region'])
 
-def run():
+def _run():
     if not azure_mode():
         with connect(write=True) as conn: conn.executescript((ROOT/'database'/'local.sql').read_text())
     for name,raw in source_files():
@@ -71,4 +72,12 @@ def run():
             c.execute('DELETE FROM ingestion_log WHERE source=?',(name,))
             c.execute('INSERT INTO ingestion_log VALUES (?,?,?)',(name,digest,now))
             log.info('Processed %s',name)
-if __name__=='__main__': run()
+def run():
+    configure_monitoring()
+
+    with stage("etl.run"):
+        _run()
+
+
+if __name__ == "__main__":
+    run()
