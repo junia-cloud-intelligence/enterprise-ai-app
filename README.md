@@ -14,7 +14,15 @@ Enterprise Intelligence Hub is an agentic AI system that allows users to communi
 
 The application integrates a multi-intent LangGraph workflow, SQL RAG, Document RAG and Hybrid RAG. Azure SQL Database provides structured sales data and native vector retrieval over indexed document content. Azure Blob Storage stores the original data files and policy PDFs. A separate cloud ETL job prepares and indexes the data. FastAPI serves the AI backend and interactive web interface.
 
-![Live business dashboard](https://raw.githubusercontent.com/junia-cloud-intelligence/enterprise-ai-infrastructure/main/docs/figures/live-business-dashboard.png)
+### Simplified application architecture
+
+![Simple architecture](docs/figures/simple-architecture.png)
+
+This overview shows the two knowledge paths. Document RAG retrieves PDF chunks and vectors indexed in Azure SQL by the ETL job; it does not search raw Blob files directly at question time.
+
+### Live business dashboard
+
+![Live business dashboard](docs/figures/command-center-dashboard.png)
 
 ## Application features
 
@@ -50,7 +58,7 @@ The agent translates a natural-language business question into SQL against the a
 
 Example: *Show the top five products by gross revenue.*
 
-![SQL RAG example](https://raw.githubusercontent.com/junia-cloud-intelligence/enterprise-ai-infrastructure/main/docs/figures/live-sql-rag.png)
+![SQL RAG example](docs/figures/sql-rag-response.png)
 
 ### Document RAG
 
@@ -58,7 +66,7 @@ The ETL pipeline extracts text from PDFs, splits it into overlapping chunks and 
 
 Example: *What is the return policy?*
 
-![Document RAG example](https://raw.githubusercontent.com/junia-cloud-intelligence/enterprise-ai-infrastructure/main/docs/figures/live-document-rag.png)
+![Document RAG example](docs/figures/document-rag-response.png)
 
 ### Hybrid RAG
 
@@ -234,6 +242,12 @@ GitHub Actions runs automated application tests and Docker builds on pull reques
 | Application Insights | Live requests recorded |
 
 The cloud ETL test used previously ingested inputs; a full clean-environment redeployment has not been rehearsed. Other limitations include cold starts, single-replica rate limiting, hybrid answer presentation and incomplete production-grade availability validation. Full deployment details and cost analysis are in the [technical report](https://github.com/junia-cloud-intelligence/enterprise-ai-infrastructure/blob/main/docs/Enterprise_Intelligence_Hub_Group_3_GitHub_Report.pdf).
+
+## Supporting documentation
+
+- [Application architecture and agent workflows](docs/application-architecture.md)
+- [Dashboard and multi-agent upgrade](docs/INTELLIGENCE-UPGRADE.md)
+- [Application telemetry and QA evidence](docs/qa-evidence.md)
 
 ## Project team
 
