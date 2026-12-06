@@ -1,17 +1,55 @@
-import logging
-from fastapi import FastAPI, HTTPException
+import logging, secrets, time
+from threading import Lock
+from collections import deque
+from typing import Literal
+from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from backend.config.settings import ROOT, setting, azure_mode
-from backend.services import db, models
+from backend.config.access_secret import access_token
+from backend.services import db, models, dashboard
 from backend.agents.orchestrator import ask
-if setting('APPLICATIONINSIGHTS_CONNECTION_STRING'):
-    from azure.monitor.opentelemetry import configure_azure_monitor
-    configure_azure_monitor(connection_string=setting('APPLICATIONINSIGHTS_CONNECTION_STRING'))
-app=FastAPI(title='Enterprise Intelligence Hub')
+from backend.services.telemetry import configure_monitoring
+
+configure_monitoring()
+
+app = FastAPI(title='Enterprise Intelligence Hub')
 log=logging.getLogger(__name__)
-class Question(BaseModel): question:str=Field(min_length=3,max_length=500)
+class Turn(BaseModel):
+    role:Literal['user','assistant']; content:str=Field(max_length=1800)
+class Question(BaseModel):
+    question:str=Field(min_length=1,max_length=1200)
+    history:list[Turn]=Field(default_factory=list,max_length=6)
+
+
+def access_required():
+    # Azure deployments must fail closed even if the optional flag is unset or false.
+    return (azure_mode() or bool(setting('APP_ACCESS_SECRET_NAME'))
+            or bool(setting('APP_ACCESS_TOKEN'))
+            or setting('REQUIRE_APP_ACCESS','false').lower() == 'true')
+
+
+def access(x_access_token:str=Header(default='')):
+    try:
+        token = access_token()
+    except Exception:
+        log.warning('Demo access secret unavailable')
+        raise HTTPException(503, 'Demo access is not configured')
+    if access_required() and not token:
+        raise HTTPException(503, 'Demo access is not configured')
+    if token and not secrets.compare_digest(token.encode(), x_access_token.encode()):
+        raise HTTPException(401, 'Demo access code required')
+
+_lock=Lock(); _requests=deque()
+def rate_limit():
+    # Global single-process guard: not a distributed production rate limiter.
+    with _lock:
+        now=time.monotonic()
+        while _requests and now-_requests[0]>60: _requests.popleft()
+        if len(_requests)>=12: raise HTTPException(429,'Too many chat requests; try again in a minute.')
+        _requests.append(now)
+
 @app.get('/health')
 def health(): return {'status':'ok'}
 @app.get('/ready')
@@ -19,13 +57,22 @@ def ready():
     try: db.query('SELECT 1 AS ready'); return {'status':'ready'}
     except Exception: raise HTTPException(503,'Database unavailable')
 @app.get('/api/config')
-def config(): return {'mode':'azure' if azure_mode() else 'local','model_provider':models.provider()}
-@app.post('/api/ask')
-def query(q:Question):
-    try: return ask(q.question)
+def config(): return {'mode':'azure' if azure_mode() else 'local','model_provider':models.provider(),'access_required':access_required()}
+@app.get('/api/overview',dependencies=[Depends(access)])
+def overview():
+    try: return dashboard.overview()
     except Exception:
-        log.exception('Agent request failed')
-        raise HTTPException(500,'Request failed. Check service configuration and logs.')
+        log.exception('Dashboard failed'); raise HTTPException(503,'Dashboard data unavailable. Verify database and ingestion.')
+@app.get('/api/documents',dependencies=[Depends(access)])
+def documents():
+    try: return {'documents':db.query('SELECT source, COUNT(*) AS chunks, COUNT(DISTINCT page) AS pages FROM document_chunks GROUP BY source ORDER BY source')}
+    except Exception: raise HTTPException(503,'Document catalog unavailable')
+@app.post('/api/ask',dependencies=[Depends(access),Depends(rate_limit)])
+def query(q:Question):
+    try:
+        r=ask(q.question,[t.model_dump() for t in q.history]); return {k:v for k,v in r.items() if k in ('answer','route','sql_result','documents','suggestions','trace')}
+    except Exception:
+        log.exception('Agent request failed'); raise HTTPException(500,'Request failed. Check service configuration and logs.')
 app.mount('/static',StaticFiles(directory=ROOT/'frontend'),name='static')
 @app.get('/')
 def index(): return FileResponse(ROOT/'frontend'/'index.html')
